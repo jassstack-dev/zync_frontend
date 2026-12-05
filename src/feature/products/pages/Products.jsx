@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import ProductSkeleton from "./ProductSkeleton";
 import Pagination from "../components/Pagination";
 import { productHook } from "../hooks/ProductsHook";
+import { useSelector } from "react-redux";
+
 
 const tabs = [
   "ALL",
@@ -34,6 +34,13 @@ const Products = () => {
 
   console.log('total product is --->', totalPage)
 
+  const {searchData} = useSelector((store)=> store.search)
+  console.log('SEARCH DATA FROM PRODUCTS', searchData)
+
+  const displayProducts = searchData?.product || products;
+
+
+
   return (
     <section className="w-full bg-white py-10 md:py-16 px-4 sm:px-6 lg:px-0 select-none">
       <div className="w-full">
@@ -50,7 +57,7 @@ const Products = () => {
             </div>
 
             <p className="text-xs tracking-[0.12em] text-zinc-500 uppercase">
-              {products.length} STYLES AVAILABLE
+              {displayProducts.length} STYLES AVAILABLE
             </p>
           </div>
 
@@ -78,7 +85,7 @@ const Products = () => {
             ? Array.from({ length: 8 }).map((_, index) => (
                 <ProductSkeleton key={index} />
               ))
-            : products.map((product) => (
+            : displayProducts.map((product) => (
                 <div key={product._id} className="group flex flex-col">
                   {/* Image Container */}
                   <div className="relative w-full aspect-[3/4] bg-[#f2f2f2] overflow-hidden">

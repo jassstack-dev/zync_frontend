@@ -1,67 +1,38 @@
-import { useQuery } from '@tanstack/react-query'
-import React, { useEffect, useRef, useState } from 'react'
-import { filterApi } from '../../../feature/products/apis/productApis'
-
-
+import { useQuery } from "@tanstack/react-query";
+import React, { useEffect, useRef, useState } from "react";
+import { searchApi } from "../../../feature/products/apis/productApis";
+import productSearchHook from "../../hooks/ProductsearchHook";
+import { useDispatch } from "react-redux";
+import { setSearchData } from "../../state/searchSlice";
 
 const Search = () => {
-  const [isOpen, setIsOpen] = useState(false)
-  const containerRef = useRef(null)
-  const inputRef = useRef(null)
+const { isOpen,
+    setIsOpen,
+    containerRef,
+    inputRef,
+    search,
+    setSearch,
+    debouncing,
+    data,
+    isLoading,
+    error,
+    isFetching} = productSearchHook()
 
-  const [search, setSearch] = useState('')
-  const [debouncing, setDebouncing] = useState(null)
-
- useEffect(()=>{
-    const timer = setTimeout(()=>{
-        setDebouncing(search.trim())
-    }, 350)
-
-    return ()=> clearTimeout(timer)
- }, [search])
-
-
- 
-
-
-        const {data = null, isLoading, error, isFetching} = useQuery({
-            queryKey: ['productFilter', search],
-            queryFn: ()=>filterApi({ search }),
-            enabled: Boolean(search.trim()) 
-        })
-
-        console.log(data)
+    const dispatch = useDispatch()
 
    
 
-
-
-
-  useEffect(() => {
-    if (!isOpen) return
-
-    inputRef.current?.focus()
-
-    const handleOutsideClick = (event) => {
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
-        setIsOpen(false)
-      }
+useEffect(() => {
+  if (debouncing.trim()) {
+    if (data) {
+      dispatch(setSearchData(data));
     }
+  } else {
+    dispatch(setSearchData(null));
+  }
+}, [data, debouncing, dispatch]);
 
-    const handleEscape = (event) => {
-      if (event.key === 'Escape') {
-        setIsOpen(false)
-      }
-    }
 
-    document.addEventListener('mousedown', handleOutsideClick)
-    document.addEventListener('keydown', handleEscape)
-
-    return () => {
-      document.removeEventListener('mousedown', handleOutsideClick)
-      document.removeEventListener('keydown', handleEscape)
-    }
-  }, [isOpen])
 
   return (
     <div ref={containerRef} className="relative flex items-center">
@@ -106,14 +77,14 @@ const Search = () => {
             ref={inputRef}
             type="text"
             value={search}
-            onChange={(e)=>setSearch(e.target.value)}
+            onChange={(e) => setSearch(e.target.value)}
             placeholder="Search ZYNQ..."
             className="w-full bg-transparent text-xs sm:text-sm text-black placeholder:text-zinc-400 focus:outline-none"
           />
         </div>
       )}
     </div>
-  )
-}
+  );
+};
 
-export default Search
+export default Search;

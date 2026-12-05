@@ -8,25 +8,32 @@ import User from '../components/navbar/User'
 
 const Navbar = () => {
   return (
-    <header className="w-full h-16 md:h-20 bg-white border-b border-zinc-100 px-6 md:px-12 flex items-center justify-between sticky top-0 z-50">
+    <header className="w-full h-16 md:h-20 bg-white border-b border-zinc-100 px-3.5 sm:px-6 md:px-12 flex items-center justify-between sticky top-0 z-50">
       {/* Left Hamburger Menu */}
-      <Left/>
+      <div className="flex items-center">
+        <Left />
+      </div>
 
       {/* Center Brand Logo */}
-     <Center/>
+      <div className="flex items-center justify-center">
+        <Center />
+      </div>
+
       {/* Right Action Icons */}
-      <div className="flex items-center gap-4 sm:gap-6 md:gap-7">
-        {/* Search Icon */}
-        <Search/>
+      <div className="flex items-center gap-2.5 sm:gap-5 md:gap-7">
+        {/* Search Icon -> Click pe full-width navbar overlay */}
+        <Search />
+
+        {/* Wishlist Heart Icon (chhoti mobile screen pe hide taaki logo ko space mile) */}
+        <div className="hidden sm:flex items-center">
+          <Wishlist />
+        </div>
 
         {/* Shopping Bag Icon */}
-        <Shopping/>
-
-        {/* Wishlist Heart Icon */}
-        <Wishlist/>
+        <Shopping />
 
         {/* User Profile Icon */}
-        <User/>
+        <User />
       </div>
     </header>
   )
