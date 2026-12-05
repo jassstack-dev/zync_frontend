@@ -1,8 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-
-
-import { filterApi, productApi } from "../apis/ProductApis";
 import ProductSkeleton from "./ProductSkeleton";
 import Pagination from "../components/Pagination";
 import { productHook } from "../hooks/ProductsHook";
