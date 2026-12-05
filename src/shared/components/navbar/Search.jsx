@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import React, { useEffect, useRef, useState } from 'react'
-import { filterApi } from '../../../feature/products/apis/ProductApis'
+import { filterApi } from '../../../feature/products/apis/productApis'
 
 
 
