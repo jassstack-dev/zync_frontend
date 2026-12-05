@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { filterApi, productApi } from "../apis/ProductApis";
+
 import { useQuery } from "@tanstack/react-query";
+import { filterApi, productApi } from "../apis/productApis";
 
 export const productHook = () => {
   const [isLoadingData, setIsLoadingData] = useState(false);
