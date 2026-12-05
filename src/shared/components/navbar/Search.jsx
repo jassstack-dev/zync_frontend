@@ -23,7 +23,7 @@ const { isOpen,
    
 
 useEffect(() => {
-  if (debouncing.trim()) {
+  if (debouncing) {
     if (data) {
       dispatch(setSearchData(data));
     }
@@ -31,8 +31,6 @@ useEffect(() => {
     dispatch(setSearchData(null));
   }
 }, [data, debouncing, dispatch]);
-
-
 
   return (
     <div ref={containerRef} className="relative flex items-center">
