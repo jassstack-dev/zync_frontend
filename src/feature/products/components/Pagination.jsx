@@ -9,18 +9,12 @@ const Pagination = ({currentPage, setcurrentPage, totalPage}) => {
 
     const nextPage = ()=>{
         setcurrentPage((prev)=>prev+1)
-        window.scrollTo({
-    top: 0,
-    behavior: "smooth",
-  });
+      
     }
 
     const prevPage = ()=>{
         setcurrentPage((prev)=> prev-1)
-        window.scrollTo({
-    top: 0,
-    behavior: "smooth",
-  });
+      
     }
 
   return (

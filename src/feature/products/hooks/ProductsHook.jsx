@@ -10,11 +10,19 @@ export const productHook = () => {
 
   const limit = 20;
 
-  const { data, isLoading, error, isError, isFetching } = useQuery({
-    queryKey: ["products", limit, currentPage],
-    queryFn: () => filterApi(limit, currentPage),
-    staleTime: 100000,
-  });
+  const {
+  data,
+  isLoading,
+  error,
+  isError,
+  isFetching,
+  isPlaceholderData
+} = useQuery({
+  queryKey: ["products", limit, currentPage],
+  queryFn: () => filterApi(limit, currentPage),
+  staleTime: 100000,
+  placeholderData: true
+});
 
   const products = data?.product ?? [];
   console.log(products);
