@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import React, { useEffect, useRef, useState } from "react";
-import { searchApi } from "../../../feature/products/apis/productApis";
 import productSearchHook from "../../hooks/ProductsearchHook";
 import { useDispatch } from "react-redux";
 import { setSearchData } from "../../state/searchSlice";

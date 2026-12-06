@@ -2,21 +2,15 @@ import ProductSkeleton from "./ProductSkeleton";
 import Pagination from "../components/Pagination";
 import { productHook } from "../hooks/ProductsHook";
 import { useSelector } from "react-redux";
+import { useState } from "react";
 
 
-const tabs = [
-  "ALL",
-  "SHIRTS",
-  "JEANS",
-  "T-SHIRTS",
-  "JACKETS",
-  "TROUSERS",
-  "HOODIES",
-  "SWEATERS",
-  "SWEATSHIRTS",
-];
+
 
 const Products = () => {
+
+
+
   
     const {
     totalPage,
@@ -30,6 +24,8 @@ const Products = () => {
     setcurrentPage,
     isLoadingData,
     setIsLoadingData,
+    uniqueCategories,
+    selectCategory, setSelectCategory
   } = productHook()
 
   console.log('total product is --->', totalPage)
@@ -37,7 +33,13 @@ const Products = () => {
   const {searchData} = useSelector((store)=> store.search)
   console.log('SEARCH DATA FROM PRODUCTS', searchData)
 
-  const displayProducts = searchData?.product || products;
+ const displayProducts = searchData
+  ? searchData.product || []
+  : products || [];
+  console.log('product length-->', searchData?.product?.length)
+
+
+  
 
 
 
@@ -63,12 +65,16 @@ const Products = () => {
 
           {/* Category Filter Tabs */}
           <div className="flex items-center gap-6 sm:gap-8 overflow-x-auto border-b border-zinc-200 px-1 lg:px-4">
-            {tabs.map((tab, index) => (
+            {uniqueCategories.map((tab, index) => (
               <button
                 key={tab}
+                onClick={()=>{setSelectCategory(tab),
+                   setcurrentPage(1);
+                }}
+                
                 type="button"
                 className={`shrink-0 text-xs tracking-[0.08em] uppercase pb-3 border-b-2 transition cursor-pointer ${
-                  index === 0
+                  selectCategory === tab
                     ? "text-black font-semibold border-black"
                     : "text-zinc-500 font-medium border-transparent hover:text-black"
                 }`}
@@ -85,7 +91,18 @@ const Products = () => {
             ? Array.from({ length: 8 }).map((_, index) => (
                 <ProductSkeleton key={index} />
               ))
-            : displayProducts.map((product) => (
+            :  searchData !== null && displayProducts.length === 0 ? (
+
+    <div className="col-span-full flex flex-col items-center justify-center py-20">
+      <h2 className="text-lg font-semibold text-zinc-900">
+        Product Not Found
+      </h2>
+      <p className="text-sm text-zinc-500 mt-2">
+        Try searching with a different keyword.
+      </p>
+    </div>
+
+  ) : (displayProducts.map((product) => (
                 <div key={product._id} className="group flex flex-col">
                   {/* Image Container */}
                   <div className="relative w-full aspect-[3/4] bg-[#f2f2f2] overflow-hidden">
@@ -161,11 +178,17 @@ const Products = () => {
                     </span>
                   </div>
                 </div>
-              ))}
+              )))}
         </div>
 
         {/* pagination components */}
-        <Pagination currentPage={currentPage} setcurrentPage={setcurrentPage} totalPage={totalPage} />
+        {!searchData && (
+  <Pagination
+    currentPage={currentPage}
+    setcurrentPage={setcurrentPage}
+    totalPage={totalPage}
+  />
+)}
       </div>
     </section>
   );
